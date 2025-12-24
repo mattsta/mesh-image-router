@@ -1,0 +1,19 @@
+*.sqlite
+dist/
+__pycache__
+.benchmarks/
+.pytest_cache/
+
+# Secrets - NEVER commit
+config/.secrets.toml
+.secrets.toml
+*.secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# Coverage
+.coverage
+htmlcov/
+.hypothesis

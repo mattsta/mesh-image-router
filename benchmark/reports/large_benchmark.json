@@ -1,0 +1,143 @@
+{
+  "generated": "2025-12-20 20:00:22",
+  "results": [
+    {
+      "name": "large_uniform",
+      "size_tier": "large",
+      "pattern": "uniform",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 1.3168,
+      "warmup_time_sec": 0.1199,
+      "ops_per_second": 759408.89,
+      "hit_rate": 0.5003,
+      "miss_rate": 0.4997,
+      "eviction_count": 499747,
+      "latency_us": {
+        "avg": 0.56,
+        "p50": 0.37,
+        "p95": 0.67,
+        "p99": 1.13,
+        "max": 6313.21
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 198719
+    },
+    {
+      "name": "large_zipf",
+      "size_tier": "large",
+      "pattern": "zipf",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 1.0377,
+      "warmup_time_sec": 0.1067,
+      "ops_per_second": 963633.48,
+      "hit_rate": 0.9173,
+      "miss_rate": 0.0827,
+      "eviction_count": 82730,
+      "latency_us": {
+        "avg": 0.31,
+        "p50": 0.17,
+        "p95": 0.58,
+        "p99": 2.54,
+        "max": 1643.42
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 120798
+    },
+    {
+      "name": "large_hotcold",
+      "size_tier": "large",
+      "pattern": "hotcold",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 1.1709,
+      "warmup_time_sec": 0.1262,
+      "ops_per_second": 854071.46,
+      "hit_rate": 0.8701,
+      "miss_rate": 0.1299,
+      "eviction_count": 129865,
+      "latency_us": {
+        "avg": 0.39,
+        "p50": 0.29,
+        "p95": 0.62,
+        "p99": 1.04,
+        "max": 1930.58
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 153970
+    },
+    {
+      "name": "large_temporal",
+      "size_tier": "large",
+      "pattern": "temporal",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 1.5413,
+      "warmup_time_sec": 0.2187,
+      "ops_per_second": 648807.57,
+      "hit_rate": 0.4918,
+      "miss_rate": 0.5082,
+      "eviction_count": 508187,
+      "latency_us": {
+        "avg": 0.63,
+        "p50": 0.38,
+        "p95": 0.79,
+        "p99": 3.67,
+        "max": 6998.12
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 198618
+    },
+    {
+      "name": "large_burst",
+      "size_tier": "large",
+      "pattern": "burst",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 0.6316,
+      "warmup_time_sec": 0.116,
+      "ops_per_second": 1583169.85,
+      "hit_rate": 0.9507,
+      "miss_rate": 0.0493,
+      "eviction_count": 49344,
+      "latency_us": {
+        "avg": 0.2,
+        "p50": 0.08,
+        "p95": 0.42,
+        "p99": 1.08,
+        "max": 2919.04
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 78244
+    },
+    {
+      "name": "large_mixed",
+      "size_tier": "large",
+      "pattern": "mixed",
+      "cache_size": 100000,
+      "total_items": 200000,
+      "num_operations": 1000000,
+      "total_time_sec": 1.2522,
+      "warmup_time_sec": 0.1461,
+      "ops_per_second": 798595.4,
+      "hit_rate": 0.6877,
+      "miss_rate": 0.3123,
+      "eviction_count": 312251,
+      "latency_us": {
+        "avg": 0.44,
+        "p50": 0.29,
+        "p95": 0.62,
+        "p99": 1.08,
+        "max": 1958.0
+      },
+      "memory_mb": -1,
+      "unique_keys_accessed": 188314
+    }
+  ]
+}

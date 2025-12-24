@@ -1,0 +1,94 @@
+# MIR Development Topology Configuration
+# Local development mesh with 4 tiers
+
+[meta]
+name = "development"
+description = "Local development mesh topology"
+version = "1.0"
+
+[s3]
+host = "kudzu-dev.s3.us-west-000.backblazeb2.com"
+
+[services]
+content_resolution_api = "http://127.0.0.1:9999/papi/pt"
+thumbnail_endpoint = "http://127.0.0.1:6661/job.image.thumbnails.Thumbnails"
+
+[replication]
+enabled = true
+hot_threshold = 10.0               # Initial threshold (adaptive will override)
+replication_factor = 2             # Number of neighbor replicas
+sync_interval_seconds = 60         # Replication check interval
+decay_half_life_seconds = 300      # Time for popularity to halve (5 min)
+max_tracked_items = 10000          # Memory limit for hot item tracking
+adaptive_percentile = 0.99         # Top 1% threshold
+
+# Level 0: Edge cache nodes (peers)
+[[levels]]
+
+  [[levels.servers]]
+  name = "00"
+  cache_dir = "/tmp/cacheA"
+
+    [levels.servers.redirect_target]
+    host = "127.0.0.1"
+    port = 3333
+
+    [[levels.servers.public]]
+    type = "unix"
+    path = "/tmp/lru-00"
+    workers = "cpus"
+
+    [[levels.servers.public]]
+    type = "net"
+    host = "127.0.0.1"
+    port = 3333
+
+    [[levels.servers.private]]
+    host = "127.0.0.1"
+    port = 5556
+
+  [[levels.servers]]
+  name = "01"
+  cache_dir = "/tmp/cacheB"
+
+    [levels.servers.redirect_target]
+    host = "127.0.0.1"
+    port = 3334
+
+    [[levels.servers.public]]
+    type = "net"
+    host = "127.0.0.1"
+    port = 3334
+
+    [[levels.servers.private]]
+    host = "127.0.0.1"
+    port = 5557
+
+# Level 1: Mid-tier cache
+[[levels]]
+
+  [[levels.servers]]
+  name = "10"
+  cache_dir = "/tmp/cacheC"
+
+    [[levels.servers.private]]
+    host = "127.0.0.1"
+    port = 6666
+
+# Level 2: Regional cache
+[[levels]]
+
+  [[levels.servers]]
+  name = "20"
+  cache_dir = "/tmp/cacheD"
+
+    [[levels.servers.private]]
+    host = "127.0.0.1"
+    port = 7777
+
+# Level 3: Origin (S3)
+[[levels]]
+
+  [[levels.servers]]
+  name = "origin"
+  is_s3_origin = true
